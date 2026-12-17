@@ -1,0 +1,2 @@
+Что создаёт python -m venv .venv?	Папку .venv: pyvenv.cfg, Scripts/ (python.exe, pip, Activate) и Lib/site-packages
+Чем sys.prefix отличается от sys.base_prefix в активном venv?	sys.prefix указывает на .venv, sys.base_prefix — на системный Python
