@@ -1,2 +1,17 @@
 Что создаёт python -m venv .venv?	Папку .venv: pyvenv.cfg, Scripts/ (python.exe, pip, Activate) и Lib/site-packages
-Чем sys.prefix отличается от sys.base_prefix в активном venv?	sys.prefix указывает на .venv, sys.base_prefix — на системный Python
+Чем sys.prefix отличается от sys.base_prefix в активном venv?	sys.prefix указывает на .venv, sys.base_prefix — на базовый Python
+Какую проблему решает venv?	У каждого проекта свои пакеты и версии в своей site-packages, и проекты не перезаписывают друг другу зависимости
+Что записано в pyvenv.cfg и зачем Python его читает?	Путь к базовому Python (home) и настройки; по нему python.exe понимает, что он в venv и откуда брать стандартную библиотеку
+Что делает активация venv?	Ставит .venv\Scripts в начало PATH (и задаёт VIRTUAL_ENV), поэтому команда python находит python.exe из venv
+Как пользоваться venv без активации?	Вызывать интерпретатор по полному пути: .venv\Scripts\python.exe main.py
+Почему .venv не кладут в git?	Тяжёлая и привязана к ОС/машине; вместо неё в git идут файлы зависимостей, по которым окружение пересоздают
+Как Python находит модуль при import?	Идёт сверху вниз по одному списку sys.path и берёт первое совпадение
+Откуда берутся пути в sys.path?	Python собирает его при запуске из sys.base_prefix (стандартная библиотека) и sys.prefix (site-packages venv) + текущая папка
+Что будет, если в .venv удалить pyvenv.cfg?	python.exe не поймёт, что он в venv: sys.prefix = base_prefix, пакеты из .venv не видны (ModuleNotFoundError)
+Что хранит pyproject.toml?	Что нужно проекту: метаданные и зависимости с диапазонами версий
+Что хранит uv.lock?	Точные версии всех пакетов, включая зависимости зависимостей: «фотография» окружения для воспроизводимости
+Какие файлы uv-проекта идут в git?	pyproject.toml, uv.lock, .python-version; .venv — нет
+Что делает uv sync?	Приводит .venv точно к uv.lock: ставит недостающее, удаляет лишнее; нужен после git clone, поломки .venv или изменения uv.lock
+Чем uv run отличается от python?	Запускает код интерпретатором проекта из .venv без активации (и перед этим синхронизирует окружение)
+Что делает uv add <пакет>?	Ставит пакет в .venv, записывает его в pyproject.toml и обновляет uv.lock
+Зачем нужен .python-version?	Фиксирует версию Python проекта; uv читает его и сам скачивает нужную версию
