@@ -119,7 +119,7 @@ git push -u origin chore/ingest-deps
 ```cmd
 git switch main
 git pull
-
+git
 git log --oneline --graph
 ```
 Найди в `--graph` коммит слияния. Сколько у него родителей?
